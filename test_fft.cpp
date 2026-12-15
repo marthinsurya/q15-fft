@@ -1,13 +1,7 @@
 #include <stdint.h>
 #include <assert.h>
-
-int16_t mul(int16_t a, int16_t b){
-    int32_t tmp = (a*b)/32768;
-    if(tmp>32767){
-        return 32767;
-    }
-    return tmp;
-}
+#include "fft.h"
+#include "q15.h"
 
 int main(void){
     int16_t a = -1*32768;
@@ -24,4 +18,18 @@ int main(void){
     b=-0.5*32768;
     c=mul(a,b);
     assert(c==-0.125*32768);
+
+    int16_t x =6;
+    int16_t y = -4;
+    int16_t w = -32768;
+    int16_t o1;
+    int16_t o2;
+    butterfly(x,y,w,&o1,&o2);
+    assert(o1==10);
+    assert(o2==2);
+
+    x = -30000;
+    y = 10000;
+    butterfly(x,y,w,&o1,&o2);
+    assert(o1==-32768);
 }

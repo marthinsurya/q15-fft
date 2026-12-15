@@ -1,18 +1,32 @@
 # q15-fft
 
-Work in progress. The goal is an FFT in Q15 (16-bit fixed point) that finds frequencies in a sound input:
+An FFT in Q15 (16-bit fixed point) in C++, for finding frequencies in an audio signal on a microcontroller.
 
 microphone → ADC → ring buffer → FFT → decision
 
-## Done so far
+Status: work in progress.
 
-`q15_mul.cpp`: Q15 multiply with saturation, so the edge case -1.0 × -1.0 (result +1.0, which does not fit in Q15) is clamped to the largest value instead of overflowing. Tested with `assert`.
+## Implemented
+
+| Part | File | Notes |
+|---|---|---|
+| Q15 multiply | `q15.cpp` | Saturates -1.0 × -1.0, which does not fit in Q15 |
+| Radix-2 butterfly (real values) | `fft.cpp` | 32-bit intermediate sums, saturates at both limits |
+
+Tests are in `test_fft.cpp`, using `assert`.
+
+## Planned
+
+- 4-point, 8-point, then any power-of-two FFT
+- Check results against a floating-point reference FFT
+- Makefile, Linux build and CI
+- Run on an STM32F407 with ADC/DMA input
 
 ## Build and run
 
 ```
-g++ -Wall -Wextra -o q15_mul q15_mul.cpp
-./q15_mul
+g++ -Wall -Wextra -o test_fft test_fft.cpp q15.cpp fft.cpp
+./test_fft
 ```
 
 No output means all tests passed.
