@@ -22,3 +22,19 @@ void butterfly(int16_t a, int16_t b, int16_t w, int16_t *out_1, int16_t *out_2){
         *out_2 = tmp_2;
     }
 }
+
+void fft4(struct sample *x, struct output *out_1, struct output *out_2, struct output *out_3, struct output *out_4){
+    int32_t p = x->x0 + x->x2;
+    int32_t q = x->x1 + x->x3;
+    int32_t p_prime = x->x0 - x->x2;
+    int32_t q_prime = x->x1 - x->x3;
+
+    out_1->re = p+q;
+    out_1->im = 0;
+    out_2->re = p_prime;
+    out_2->im = -q_prime;
+    out_3->re = p-q;
+    out_3->im = 0;
+    out_4->re = p_prime;
+    out_4->im = q_prime;
+}

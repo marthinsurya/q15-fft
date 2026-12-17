@@ -32,4 +32,40 @@ int main(void){
     y = 10000;
     butterfly(x,y,w,&o1,&o2);
     assert(o1==-32768);
+
+    struct sample z;
+    z.x0=5;
+    z.x1=3;
+    z.x2=1;
+    z.x3=1;
+
+    struct output out1;
+    struct output out2;
+    struct output out3;
+    struct output out4;
+    
+    fft4(&z, &out1, &out2, &out3, &out4);
+
+    assert(out1.re == 10);
+    assert(out1.im == 0);
+    assert(out2.re == 4);
+    assert(out2.im == -2);
+    assert(out3.re == 2);
+    assert(out3.im == 0);
+    assert(out4.re == 4);
+    assert(out4.im == 2);
+
+    z.x0=30000;
+    z.x1=30000;
+    z.x2=30000;
+    z.x3=30000;
+    fft4(&z, &out1, &out2, &out3, &out4);
+    assert(out1.re == 120000);
+    assert(out1.im == 0);
+    assert(out2.re == 0);
+    assert(out2.im == 0);
+    assert(out3.re == 0);
+    assert(out3.im == 0);
+    assert(out4.re == 0);
+    assert(out4.im == 0);
 }
